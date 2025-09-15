@@ -1,9 +1,34 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
+import { usePage } from "@inertiajs/react";
+import axios from "axios";
+
+import { FaPhone, FaFacebook, FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
     const { t } = useTranslation();
+    const [media, setMedia] = useState({
+        phone: "",
+        whatsapp: "",
+        facebook: "",
+        instagram: "",
+        tiktok: ""
+    });
+    const { app_url } = usePage().props;
+
+    const showAllMedia = async () => {
+        try {
+            const response = await axios.get(`${app_url}/api/media`);
+            setMedia(response.data.media[0]);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    useEffect(() => {
+        showAllMedia();
+    }, []);
 
     return (
         <footer className="bg-green-700 text-gray-100 py-16">
@@ -15,7 +40,7 @@ export default function Footer() {
                                 <img src="/icon.jpeg" alt="" />
                             </div>
                             <span className="text-2xl font-bold">
-                                {t("Medine Steel Doors")}
+                                {t("BARON DOOR çelik kapısı")}
                             </span>
                         </div>
                         <p className="text-gray-300 mb-6 max-w-md">
@@ -74,56 +99,50 @@ export default function Footer() {
                         </ul>
                     </div>
                     <div>
-                        <h4 className="text-lg font-bold text-green-200 mb-6">
-                            {t("Contact")}
+
+
+                        <h4 className="text-lg font-bold text-green-200 mt-6 mb-4">
+                            {t("Follow Us")}
                         </h4>
-                        <ul className="space-y-3">
-                            <li className="flex items-center space-x-3">
-                                <svg
-                                    className="w-5 h-5 text-green-400"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                                </svg>
-                                <span className="text-gray-300">
-                                    05380833252
-                                </span>
-                            </li>
-                            <li className="flex items-center space-x-3">
-                                <svg
-                                    className="w-5 h-5 text-green-400"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586l-8 8-8-8V4z" />
-                                    <path d="M2 7.414V18a2 2 0 002 2h16a2 2 0 002-2V7.414l-8 8-8-8z" />
-                                </svg>
-                                <span className="text-gray-300">
-                                    medinecelikkapi@gmail.com
-                                </span>
-                            </li>
-                            <li className="flex items-start space-x-3">
-                                <svg
-                                    className="w-24  h-10 text-green-400 mt-1"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                                </svg>
-                                <span className="text-gray-300">
-                                    Mecidiye, Fatih Blv. No:444, 34930
-                                    Sultanbeyli/İstanbul, Türkiye(Mecidiye,
-                                    Fatih Blv. No:444, 34930
-                                    Sultanbeyli/İstanbul, Türkiye)
-                                </span>
-                            </li>
-                        </ul>
+                        <div className="flex space-x-4">
+                            <a
+                                href={media.facebook}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-300 hover:text-white transition-colors"
+                            >
+                                <FaFacebook className="w-6 h-6" />
+                            </a>
+                            <a
+                                href={media.instagram}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-300 hover:text-white transition-colors"
+                            >
+                                <FaInstagram className="w-6 h-6" />
+                            </a>
+                            <a
+                                href={media.tiktok}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-300 hover:text-white transition-colors"
+                            >
+                                <FaTiktok className="w-6 h-6" />
+                            </a>
+                            <a
+                                href={`https://wa.me/${media.whatsapp}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-300 hover:text-white transition-colors"
+                            >
+                                <FaWhatsapp className="w-6 h-6" />
+                            </a>
+                        </div>
                     </div>
                 </div>
                 <div className="border-t border-green-800 mt-12 pt-8 text-center">
                     <p className="text-green-200">
-                        © 2025 Medine Steel Doors. {t("All Rights Reserved.")}
+                        © 2025 BARON DOOR çelik kapısı. {t("All Rights Reserved.")}
                     </p>
                 </div>
             </div>

@@ -15,6 +15,7 @@ export default function Home() {
     const { t } = useTranslation();
     const { app_url } = usePage().props;
     const [modalImage, setModalImage] = useState(null);
+    const [media,setMedia]=useState([]);
 
     const showAllCategories = async () => {
         try {
@@ -34,9 +35,19 @@ export default function Home() {
         }
     };
 
+        const showAllmedia = async () => {
+        try {
+            const response = await axios.get(`${app_url}/api/media`);
+            setMedia(response.data.media[0]);
+        } catch (error) {
+            console.log(error);
+        }
+        }
+
     useEffect(() => {
         showAllProducts();
         showAllCategories();
+        showAllmedia();
     }, []);
 
     return (
@@ -46,28 +57,28 @@ export default function Home() {
             <Head>
                 <title key="title">
                     {t(
-                        "Medine Steel Doors - Premium Door Installation Services"
+                        "BARON DOOR çelik kapısı"
                     )}
                 </title>
                 <meta
                     key="desc"
                     name="description"
                     content={t(
-                        "Medine Steel Doors offers premium door installation services, combining security, style, and durability. Specializing in steel doors, we provide high-quality solutions for homes and businesses."
+                        "BARON DOOR çelik kapısıoffers premium door installation services, combining security, style, and durability. Specializing in steel doors, we provide high-quality solutions for homes and businesses."
                     )}
                 />
                 <meta
                     key="ogtitle"
                     property="og:title"
                     content={t(
-                        "Medine Steel Doors - Premium Door Installation Services"
+                        "BARON DOOR çelik kapısı - Premium Door Installation Services"
                     )}
                 />
                 <meta
                     key="ogdesc"
                     property="og:description"
                     content={t(
-                        "Medine Steel Doors offers premium door installation services, combining security, style, and durability. Specializing in steel doors, we provide high-quality solutions for homes and businesses."
+                        "BARON DOOR çelik kapısı offers premium door installation services, combining security, style, and durability. Specializing in steel doors, we provide high-quality solutions for homes and businesses."
                     )}
                 />
                 <meta
@@ -100,7 +111,7 @@ export default function Home() {
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <a
-                                    href="https://wa.me/905380833252"
+                                    href={`https://wa.me/${media.whatsapp}`}
                                     className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300"
                                 >
                                     {t("get_free_estimate")}
@@ -187,7 +198,7 @@ export default function Home() {
                                     </li>
                                 </ul>
                                 <a
-                                    href="https://wa.me/905380833252"
+                                  href={`https://wa.me/${media.whatsapp}`}
                                     className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300"
                                 >
                                     {t("Learn More About Us")}
@@ -369,7 +380,7 @@ export default function Home() {
                         <div className="text-center mt-10">
                             <a
                                 target="_blank"
-                                href="https://wa.me/905380833252"
+                                href={`https://wa.me/${media.whatsapp}`}
                                 className="bg-black hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-lg transition duration-300"
                             >
                                 {t("View All Door Types")}
@@ -523,7 +534,7 @@ export default function Home() {
                                         {t("Call us for a free consultation")}
                                     </p>
                                     <p className="text-xl font-bold">
-                                        {t("+90 539 695 4204")}
+                                        {media.phone}
                                     </p>
                                 </div>
                             </div>
@@ -564,7 +575,7 @@ export default function Home() {
                         <div className="text-center mt-10">
                             <a
                                 target="_blank"
-                                href="https://wa.me/905380833252"
+                                href={`https://wa.me/${media.whatsapp}`}
                                 className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300"
                             >
                                 {t("View Full Portfolio")}
@@ -576,7 +587,7 @@ export default function Home() {
                     {modalImage && (
                         <div
                             className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
-                            onClick={() => setModalImage(null)}     
+                            onClick={() => setModalImage(null)}
                         >
                             <div className="relative" onClick={(e) => e.stopPropagation()}>
                                 {/* زر الإغلاق */}
@@ -602,7 +613,7 @@ export default function Home() {
 
 
                 <Reviews />
-                <Faq />
+
             </div>
             <Footer />
         </>

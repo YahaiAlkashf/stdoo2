@@ -10,6 +10,7 @@ import {
   TagIcon,
 } from '@heroicons/react/24/outline';
 import { DocumentTextIcon } from '@heroicons/react/24/solid';
+import { FaFilm } from 'react-icons/fa';
 
 const navItems = [
   { name: 'Dashboard', icon: HomeIcon, path: '/admin' },
@@ -17,6 +18,7 @@ const navItems = [
   { name: 'Products', icon: BookOpenIcon, path: '/admin/products' },
   { name: 'Customer Review', icon: ClipboardDocumentListIcon, path: '/admin/transformations' },
   { name: 'About Us', icon: DocumentTextIcon, path: '/admin/Aboutes' },
+  { name: 'Media', icon: FaFilm, path: '/admin/medialinks' },
 ];
 
 export default function Sidebar({ isOpen, setIsOpen }) {

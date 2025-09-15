@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import FloatingButtons from "./FloatingButtons";
 
 export default function Header() {
+    const [media, setMedia] = useState([]);
     const { t, i18n } = useTranslation();
     const { url } = usePage();
     const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
@@ -11,14 +12,24 @@ export default function Header() {
     const dropdownRef = useRef(null);
     const mobileDropdownRef = useRef(null);
     const langDropdownRef = useRef(null);
-
+   const { app_url } = usePage().props;
     const changeLanguage = (lng) => {
         console.log("Changing language to:", lng);
         i18n.changeLanguage(lng);
         setIsLangDropdownOpen(false);
         window.location.reload();
     };
-
+        const showAllmedia = async () => {
+        try {
+            const response = await axios.get(`${app_url}/api/media`);
+            setMedia(response.data.media[0]);
+        } catch (error) {
+            console.log(error);
+        }
+        }
+        useEffect(() => {
+            showAllmedia();
+        }, []);
     const toggleLangDropdown = () => {
         console.log("Toggle language dropdown");
         setIsLangDropdownOpen(!isLangDropdownOpen);
@@ -78,7 +89,7 @@ export default function Header() {
                                     />
                                 </div>
                                 <span className="text-2xl font-bold text-gray-800">
-                                    {t("Medine Steel Doors")}
+                                    {t("BARON DOOR çelik kapısı")}
                                 </span>
                             </Link>
                         </div>
@@ -138,7 +149,7 @@ export default function Header() {
                         <div className="hidden md:flex items-center space-x-4">
                             <a
                                 target="_blank"
-                                href="https://wa.me/905380833252"
+                           href={`https://wa.me/${media.whatsapp}`}
                                 className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700"
                             >
                                 {t("Design Your Door")}
@@ -292,7 +303,7 @@ export default function Header() {
 
                         <a
                             target="_blank"
-                            href="https://wa.me/905380833252"
+                            href={media?.whatsapp || "#"}
                             className="block w-full text-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700"
                         >
                             {t("Design Your Door")}

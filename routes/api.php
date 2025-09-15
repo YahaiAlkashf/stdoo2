@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AbouteController;
 use App\Http\Controllers\Api\CategoriesController;
+use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\TransformationController;
 use Illuminate\Http\Request;
@@ -45,6 +46,11 @@ Route::get('/abouts', [AbouteController::class, 'index']);
 Route::post('/abouts', [AbouteController::class, 'store']);
 Route::post('/abouts/{aboute}', [AbouteController::class, 'update']);
 Route::delete('/abouts/{aboute}', [AbouteController::class, 'destroy']);
+
+Route::get('/media', [MediaController::class, 'index']);
+Route::post('/media', [MediaController::class, 'store']);
+Route::post('/media/update/{id}', [MediaController::class, 'update']);
+Route::delete('/media/{id}', [MediaController::class, 'destroy']);
 
 
 

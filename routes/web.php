@@ -61,6 +61,9 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin/Aboutes', function () {
         return Inertia::render('Admin/About_Us/Index');
     });
+        Route::get('/admin/medialinks', function () {
+        return Inertia::render('Admin/Media/Index');
+    });
 });
 
 

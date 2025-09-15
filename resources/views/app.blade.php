@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Medine Steel Doors - Building Entrance Doors</title>
+        <title>BARON DOOR çelik kapısı</title>
         <meta name="description" content="Medina Steel Doors provides secure, durable, and stylish entrance doors for residential and commercial buildings." />
         <meta name="keywords" content="building entrance doors, commercial steel doors, residential entrance doors, secure entry doors, Medina Steel Doors" />
         <link rel="icon" type="image/x-icon" href="{{ asset('favicon-v2.ico') }}">
